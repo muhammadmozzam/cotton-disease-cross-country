@@ -1,0 +1,11 @@
+torch>=2.1
+torchvision>=0.16
+timm>=0.9.12
+open_clip_torch
+pandas
+numpy
+scipy
+scikit-learn
+scikit-image
+pillow
+grad-cam>=1.5
