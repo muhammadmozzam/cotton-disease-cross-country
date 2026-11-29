@@ -1,6 +1,6 @@
 # Cotton leaf disease across countries: does a model trained in one country work in another?
 
-> **Work in progress.** Code is complete and tested; results will be added after the runs.
+> **Work in progress.** Frozen-feature results are in (below); fine-tuning results will follow.
 > **Research prototype, not an agronomic diagnosis tool.**
 
 Cotton disease classifiers in published papers often report 98–99% accuracy, but almost
@@ -38,8 +38,82 @@ The augmented copies shipped with BDA and BDB are **excluded**. Images are not r
 
 Metrics: macro-F1 (main), balanced accuracy, accuracy. Splits are 70/15/15 by duplicate group; checkpoints are chosen on the source validation split only.
 
-## Results
-_Coming after the Kaggle runs: `results/probe_summary.csv`, `results/finetune_summary.csv`, `results/duplicates.csv`, `results/background_shortcut.csv`._
+## Results (Kaggle CPU run, 29 Nov 2026)
+Frozen-feature results below. Fine-tuned EfficientNet-B0 results will be added after the GPU run.
+All numbers are **macro-F1**; few-shot numbers are the mean of 5 random draws.
+
+### Data actually used (originals only)
+| | Pakistan (PK) | Bangladesh A (BDA, Gazipur) | Bangladesh B (BDB, Dhaka) |
+|---|---|---|---|
+| Original photos kept | 1,710 | 938 | 1,373 |
+| Augmented copies excluded | 0 | 7,000 | 4,963 |
+| Classes not shared with any other set (dropped) | – | herbicide damage, jassids, leaf redding, variegation | – |
+
+### 1. Duplicates: 40% of the photos are near-copies
+A 256-bit difference hash on each image and its 8 flips/rotations found **5,453 near-duplicate pairs**.
+The 4,021 photos collapse to **2,401 unique groups**.
+
+| Where | Near-duplicate pairs | Pairs with **different** labels |
+|---|---|---|
+| Within PK | 5,173 | 0 |
+| Within BDB | 275 | 25 |
+| Within BDA | 5 | 5 |
+| Across countries | 0 | 0 |
+
+A random image-level split would put copies of the same leaf in both training and test sets, which inflates
+the 98–99% accuracies usually reported on these datasets. Every split here is made by duplicate group.
+The 30 conflicting pairs are label noise inside the Bangladesh datasets.
+
+### 2. Cross-country drop
+Logistic regression on frozen features, trained on one dataset and tested on another (k = 0 local photos),
+compared with testing on the source dataset's own held-out groups. Full photos ("raw").
+
+| Backbone | Same dataset (mean of 6) | PK → BDA | PK → BDB | BDA → PK | BDB → PK | BDA → BDB | BDB → BDA |
+|---|---|---|---|---|---|---|---|
+| DINOv2-S | 0.977 | 0.701 | 0.644 | 0.801 | 0.496 | 0.892 | 0.887 |
+| CLIP ViT-B/16 | 0.953 | 0.684 | 0.667 | 0.901 | 0.467 | 0.935 | 0.834 |
+| BioCLIP | 0.966 | 0.710 | 0.475 | 0.821 | 0.291 | 0.796 | 0.817 |
+| ImageNet EfficientNet-B0 | 0.964 | 0.743 | 0.634 | 0.793 | 0.227 | 0.763 | 0.517 |
+
+- Every model scores 0.95–0.98 on its own dataset and falls to **0.23–0.94** on another one.
+- The worst direction is **Bangladesh B → Pakistan** (0.23–0.50), even though both share the same three classes.
+- The two Bangladesh datasets transfer to each other better than to Pakistan, but they share only two classes
+  (bacterial blight, healthy), so the task is easier and the numbers are not directly comparable.
+- General-purpose self-supervised features (DINOv2, CLIP) transfer better on average than the plant-specific BioCLIP or ImageNet features.
+
+### 3. Background shortcut
+Train and test on **background-only** images (leaf masked out), same dataset.
+
+| Dataset (classes) | Chance | DINOv2 | CLIP | BioCLIP | ImageNet |
+|---|---|---|---|---|---|
+| BDB (blight vs healthy) | 0.50 | 0.988 | 0.965 | 0.988 | 0.988 |
+| BDA (blight vs healthy) | 0.50 | 0.870 | 0.882 | 0.909 | 0.817 |
+| BDB (blight, wilt, healthy) | 0.33 | 0.932 | 0.794 | 0.885 | 0.884 |
+| PK (blight, curl virus, healthy) | 0.33 | 0.683 | 0.669 | 0.685 | 0.668 |
+
+In Bangladesh B, the background alone separates diseased from healthy leaves **almost perfectly** (0.99).
+The datasets can be partly "solved" without looking at the leaf, which helps explain the cross-country collapse.
+Removing the background, however, did **not** fix it: on leaf-only images, cross-country macro-F1 went down for
+every backbone (e.g. DINOv2 mean 0.737 → 0.681), probably because the simple segmentation also removes some leaf.
+
+### 4. How many local photos close the gap?
+Mean over the 6 source → target pairs, full photos.
+
+| Backbone | Same dataset | Other country, 0 local | + 5 local / class | + 10 | + 25 | **Only 5 local / class** | Only 10 | Only 25 |
+|---|---|---|---|---|---|---|---|---|
+| DINOv2-S | 0.977 | 0.737 | 0.786 | 0.816 | 0.866 | **0.860** | 0.888 | 0.925 |
+| CLIP ViT-B/16 | 0.953 | 0.748 | 0.796 | 0.822 | 0.871 | **0.865** | 0.897 | 0.922 |
+| BioCLIP | 0.966 | 0.652 | 0.695 | 0.724 | 0.800 | **0.832** | 0.876 | 0.910 |
+| ImageNet EfficientNet-B0 | 0.964 | 0.613 | 0.719 | 0.763 | 0.848 | **0.843** | 0.867 | 0.917 |
+
+The clearest result: **5 local photos per class on their own beat hundreds of photos from another country plus the same 5 local ones**
+(DINOv2: 0.860 vs 0.786). With frozen features, the foreign data actively gets in the way. For a new region, a handful of
+labelled local photos is worth more than a large dataset from elsewhere.
+
+### Limitations
+- Frozen features + logistic regression only so far; fine-tuned results are pending.
+- One random split per dataset (by duplicate group); few-shot results use 5 draws.
+- The Pakistan dataset's licence is not stated on its page; it is used for research only and not redistributed.
 
 ## How to run (Kaggle, free GPU)
 Attach the three datasets above, turn on GPU and Internet, then:
