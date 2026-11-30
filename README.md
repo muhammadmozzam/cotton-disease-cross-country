@@ -134,6 +134,9 @@ source validation split), 3 seeds, mean ± std. Cross-country predictions are re
 - Seeds vary a lot across countries (up to ± 0.11), another sign that cross-country performance is fragile.
 - Grad-CAM heatmaps for the seed-0 models are saved to `results/finetune/*/gradcam/`.
 
+### Result files
+[`results/duplicates_summary.csv`](results/duplicates_summary.csv) · [`results/cross_country_k0.csv`](results/cross_country_k0.csv) · [`results/background_shortcut.csv`](results/background_shortcut.csv) · [`results/few_shot_means.csv`](results/few_shot_means.csv) · [`results/finetune_summary.csv`](results/finetune_summary.csv) (copied from the Kaggle run logs of 29 and 30 Nov 2026).
+
 ### Limitations
 - One architecture was fine-tuned (EfficientNet-B0); larger fine-tuned models may behave differently.
 - One random split per dataset (by duplicate group); few-shot results use 5 draws.
@@ -152,8 +155,19 @@ Attach the three datasets above, turn on GPU and Internet, then:
 !python /kaggle/working/cotton-disease-cross-country/run_kaggle.py --stage summary
 ~~~
 
+## Paper
+**Five local photos beat a foreign dataset: duplicates, background shortcuts and cross-country transfer in cotton leaf disease classification.**
+M. Mozzam, 2026. Preprint, Zenodo. _DOI will be added here when it is posted (December 2026)._
+
+## Updates
+| Date | What changed |
+|---|---|
+| Nov 2026 | Code written: duplicate audit, segmentation, frozen features, probes, fine-tuning, Grad-CAM. |
+| 29 Nov 2026 | Kaggle CPU run: duplicates, cross-country probes, background test, few-shot results. |
+| 30 Nov 2026 | Kaggle GPU run: fine-tuned EfficientNet-B0 (3 seeds). Result tables, citation file and paper added. |
+
 ## Citation
-_Added once the preprint is online._
+See [`CITATION.cff`](CITATION.cff). The preprint DOI will be added here once it is online.
 
 ## Licence
 Code: MIT. Datasets keep their own licences.

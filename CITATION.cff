@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Cotton leaf disease across countries: duplicates, background shortcuts and cross-country transfer"
+type: software
+authors:
+  - family-names: Mozzam
+    given-names: Muhammad
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0008-1075-8778"
+repository-code: "https://github.com/muhammadmozzam/cotton-disease-cross-country"
+license: MIT
+keywords: [plant disease, cotton, domain shift, foundation models, few-shot]
