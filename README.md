@@ -1,6 +1,6 @@
 # Cotton leaf disease across countries: does a model trained in one country work in another?
 
-> **Work in progress.** Frozen-feature results are in (below); fine-tuning results will follow.
+> **Work in progress.** All results are in (below); the paper is being written.
 > **Research prototype, not an agronomic diagnosis tool.**
 
 Cotton disease classifiers in published papers often report 98–99% accuracy, but almost
@@ -38,8 +38,8 @@ The augmented copies shipped with BDA and BDB are **excluded**. Images are not r
 
 Metrics: macro-F1 (main), balanced accuracy, accuracy. Splits are 70/15/15 by duplicate group; checkpoints are chosen on the source validation split only.
 
-## Results (Kaggle CPU run, 29 Nov 2026)
-Frozen-feature results below. Fine-tuned EfficientNet-B0 results will be added after the GPU run.
+## Results (Kaggle runs, 29–30 Nov 2026)
+Frozen-feature results come from the CPU run; fine-tuned EfficientNet-B0 results (section 5) from the GPU run.
 All numbers are **macro-F1**; few-shot numbers are the mean of 5 random draws.
 
 ### Data actually used (originals only)
@@ -110,8 +110,32 @@ The clearest result: **5 local photos per class on their own beat hundreds of ph
 (DINOv2: 0.860 vs 0.786). With frozen features, the foreign data actively gets in the way. For a new region, a handful of
 labelled local photos is worth more than a large dataset from elsewhere.
 
+### 5. Fine-tuning a CNN does not fix it, and transfers worse
+EfficientNet-B0 fine-tuned end to end on each source (15 epochs, class-weighted loss, checkpoint chosen on the
+source validation split), 3 seeds, mean ± std. Cross-country predictions are restricted to the shared classes.
+
+| Source → target | Full photo | Leaf only | Frozen DINOv2 (full photo, for comparison) |
+|---|---|---|---|
+| PK → PK (own test set) | 0.930 ± 0.022 | 0.855 ± 0.036 | – |
+| BDA → BDA (own test set) | 0.980 ± 0.009 | 0.967 ± 0.015 | – |
+| BDB → BDB (own test set) | 0.963 ± 0.010 | 0.955 ± 0.012 | – |
+| PK → BDA | 0.607 ± 0.042 | 0.571 ± 0.049 | 0.701 |
+| PK → BDB | 0.510 ± 0.110 | 0.547 ± 0.027 | 0.644 |
+| BDA → PK | 0.602 ± 0.088 | 0.569 ± 0.029 | 0.801 |
+| BDB → PK | 0.368 ± 0.055 | 0.415 ± 0.026 | 0.496 |
+| BDA → BDB | 0.745 ± 0.062 | 0.673 ± 0.016 | 0.892 |
+| BDB → BDA | 0.634 ± 0.038 | 0.634 ± 0.041 | 0.887 |
+| **Mean of the 6 cross pairs** | **0.578** | **0.568** | **0.737** |
+
+- The fine-tuned CNN scores 0.93–0.98 on its own dataset but only **0.58 on average across countries**,
+  lower than every frozen backbone, including plain ImageNet features (0.613).
+- Fine-tuning fits each dataset more tightly, shortcuts included, and that makes it transfer worse.
+- Training on leaf-only images did not help on average (0.568 vs 0.578).
+- Seeds vary a lot across countries (up to ± 0.11), another sign that cross-country performance is fragile.
+- Grad-CAM heatmaps for the seed-0 models are saved to `results/finetune/*/gradcam/`.
+
 ### Limitations
-- Frozen features + logistic regression only so far; fine-tuned results are pending.
+- One architecture was fine-tuned (EfficientNet-B0); larger fine-tuned models may behave differently.
 - One random split per dataset (by duplicate group); few-shot results use 5 draws.
 - The Pakistan dataset's licence is not stated on its page; it is used for research only and not redistributed.
 
