@@ -1,0 +1,6 @@
+# In-dataset macro-F1 on background-only images (leaf masked); Kaggle CPU run 29 Nov 2026
+dataset,classes,chance,dinov2,clip,bioclip,imagenet
+BDB,"bacterial_blight|healthy",0.50,0.988,0.965,0.988,0.988
+BDA,"bacterial_blight|healthy",0.50,0.870,0.882,0.909,0.817
+BDB,"bacterial_blight|fusarium_wilt|healthy",0.33,0.932,0.794,0.885,0.884
+PK,"bacterial_blight|curl_virus|healthy",0.33,0.683,0.669,0.685,0.668

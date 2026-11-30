@@ -1,0 +1,20 @@
+# EfficientNet-B0 fine-tuned end to end, macro-F1 mean +- SD over seeds 0,1,2; Kaggle GPU run 30 Nov 2026
+source,target,view,macro_f1_mean,macro_f1_sd
+BDA,BDA,raw,0.980,0.009
+BDA,BDA,leaf,0.967,0.015
+BDA,BDB,raw,0.745,0.062
+BDA,BDB,leaf,0.673,0.016
+BDA,PK,raw,0.602,0.088
+BDA,PK,leaf,0.569,0.029
+BDB,BDA,raw,0.634,0.038
+BDB,BDA,leaf,0.634,0.041
+BDB,BDB,raw,0.963,0.010
+BDB,BDB,leaf,0.955,0.012
+BDB,PK,raw,0.368,0.055
+BDB,PK,leaf,0.415,0.026
+PK,BDA,raw,0.607,0.042
+PK,BDA,leaf,0.571,0.049
+PK,BDB,raw,0.510,0.110
+PK,BDB,leaf,0.547,0.027
+PK,PK,raw,0.930,0.022
+PK,PK,leaf,0.855,0.036

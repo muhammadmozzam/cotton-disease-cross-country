@@ -1,0 +1,8 @@
+# Duplicate audit (256-bit dHash over 8 flips/rotations, <=12 bits); Kaggle CPU run 29 Nov 2026
+where,near_duplicate_pairs,pairs_with_conflicting_labels
+within_PK,5173,0
+within_BDB,275,25
+within_BDA,5,5
+across_datasets,0,0
+total,5453,30
+# 4021 original images form 2401 unique groups
