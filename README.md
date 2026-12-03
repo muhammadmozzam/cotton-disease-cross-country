@@ -1,6 +1,8 @@
 # Cotton leaf disease across countries: does a model trained in one country work in another?
 
-> **Work in progress.** All results are in (below); the paper is being written.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24772324.svg)](https://doi.org/10.5281/zenodo.24772324)
+
+> **Preprint published (Dec 2026):** [doi.org/10.5281/zenodo.24772324](https://doi.org/10.5281/zenodo.24772324). Not yet peer reviewed.
 > **Research prototype, not an agronomic diagnosis tool.**
 
 Cotton disease classifiers in published papers often report 98–99% accuracy, but almost
@@ -157,7 +159,7 @@ Attach the three datasets above, turn on GPU and Internet, then:
 
 ## Paper
 **Five local photos beat a foreign dataset: duplicates, background shortcuts and cross-country transfer in cotton leaf disease classification.**
-M. Mozzam, 2026. Preprint, Zenodo. _DOI will be added here when it is posted (December 2026)._
+M. Mozzam, 2026. Preprint (not peer reviewed), Zenodo. DOI: [10.5281/zenodo.24772324](https://doi.org/10.5281/zenodo.24772324)
 
 ## Updates
 | Date | What changed |
@@ -165,9 +167,24 @@ M. Mozzam, 2026. Preprint, Zenodo. _DOI will be added here when it is posted (De
 | Nov 2026 | Code written: duplicate audit, segmentation, frozen features, probes, fine-tuning, Grad-CAM. |
 | 29 Nov 2026 | Kaggle CPU run: duplicates, cross-country probes, background test, few-shot results. |
 | 30 Nov 2026 | Kaggle GPU run: fine-tuned EfficientNet-B0 (3 seeds). Result tables, citation file and paper added. |
+| 3 Dec 2026 | Preprint published on Zenodo: [10.5281/zenodo.24772324](https://doi.org/10.5281/zenodo.24772324). |
 
 ## Citation
-See [`CITATION.cff`](CITATION.cff). The preprint DOI will be added here once it is online.
+If you use this work, please cite the preprint:
+
+```bibtex
+@misc{mozzam2026cotton,
+  author    = {Mozzam, Muhammad},
+  title     = {Five local photos beat a foreign dataset: duplicates, background shortcuts and cross-country transfer in cotton leaf disease classification},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {10.5281/zenodo.24772324},
+  url       = {https://doi.org/10.5281/zenodo.24772324}
+}
+```
+
+See also [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 Code: MIT. Datasets keep their own licences.

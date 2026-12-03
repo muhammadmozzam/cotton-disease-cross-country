@@ -10,3 +10,18 @@ authors:
 repository-code: "https://github.com/muhammadmozzam/cotton-disease-cross-country"
 license: MIT
 keywords: [plant disease, cotton, domain shift, foundation models, few-shot]
+preferred-citation:
+  type: article
+  title: "Five local photos beat a foreign dataset: duplicates, background shortcuts and cross-country transfer in cotton leaf disease classification"
+  authors:
+    - family-names: Mozzam
+      given-names: Muhammad
+      affiliation: Independent Researcher
+      orcid: "https://orcid.org/0009-0008-1075-8778"
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.24772324"
+  url: "https://doi.org/10.5281/zenodo.24772324"
+  notes: "Preprint, not peer reviewed"
